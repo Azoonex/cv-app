@@ -1,13 +1,11 @@
-import {createZodDto} from 'nestjs-zod';
-import {z} from 'zod';
+import { createZodDto } from 'nestjs-zod';
+import { z } from 'zod';
 
-export const UserDto = createZodDto(
-  z.object({
-    id: z.string().uuid(),
-    name: z.string().min(1).max(255),
-    email: z.string().email(),
-    password: z.string().min(8).max(255),
-    createdAt: z.date(),
-    updatedAt: z.date(),
-  }),
-);
+export const CreateUserSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string().min(1).max(255),
+  email: z.string().email(),
+  password: z.string().min(8).max(255),
+});
+
+export class CreateUserDto extends createZodDto(CreateUserSchema) {}
