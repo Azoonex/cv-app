@@ -16,7 +16,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    RedisModule,
+    // RedisModule,
     TypeOrmModule.forRoot({
       type: 'better-sqlite3',
       database: 'db.sqlite',
